@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS — Guardian of your Digital Identity</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand-wrap">
+      <div class="brand">AEGIS</div>
+      <div class="tagline">Guardian of your Digital Identity</div>
+    </div>
+    <div id="statusBadge" class="badge locked">Locked</div>
+    <button id="lockBtn" class="btn secondary hidden" title="Lock AEGIS">Lock</button>
+  </header>
+
+  <div class="domain-bar">
+    Site: <strong id="currentDomain">detecting...</strong>
+  </div>
+
+  <div id="errorBox" class="error hidden"></div>
+
+  <section id="unlockSection" class="card hidden">
+    <p class="hint">Enter Master Password to unlock AEGIS:</p>
+    <form id="unlockForm" class="row">
+      <input id="masterInput" type="password" placeholder="Master password" autocomplete="off" required />
+      <button type="submit" class="btn primary">Unlock</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="section-title">Isolated Vault Entries</div>
+    <div id="entriesList" class="entries"></div>
+  </section>
+
+  <details class="card">
+    <summary class="section-title clickable">☰ Generate &amp; Save for This Site</summary>
+    <form id="saveForm" class="stack" style="margin-top: 8px;">
+      <input id="saveUsername" type="text" placeholder="Username or email" required />
+      <div class="row">
+        <input id="savePassword" type="text" placeholder="Password" required />
+        <button id="genBtn" type="button" class="btn secondary">Generate</button>
+      </div>
+      <button type="submit" class="btn primary">Save to Isolated Vault</button>
+    </form>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>

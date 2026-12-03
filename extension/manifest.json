@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "AEGIS — Guardian of your Digital Identity",
+  "version": "1.0.0",
+  "description": "Connects your browser to your local Linux AEGIS isolated password vaults via Native Messaging.",
+  "permissions": [
+    "nativeMessaging",
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AEGIS — Guardian of your Digital Identity",
+    "default_icon": {
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "vaultguard@local.linux",
+      "strict_min_version": "109.0"
+    }
+  }
+}

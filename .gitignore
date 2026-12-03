@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# AEGIS vault / secret files (never commit!)
+*.vgvault
+*.vgbackup
+master.json
+index.json
+config.json
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

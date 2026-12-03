@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vaultguard"
+version = "1.0.0"
+description = "Local Linux password manager with per-service isolated vaults and browser Native Messaging extension"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=41.0.0",
+    "PySide6>=6.5.0",
+]
+
+[project.scripts]
+aegis = "vaultguard.cli:main"
+aegis-native-host = "vaultguard.native_host:run_native_host"
