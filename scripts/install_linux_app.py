@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install or uninstall VaultGuard CLI command and Linux desktop launcher (.desktop)."""
+"""Install or uninstall AEGIS CLI command and Linux desktop launcher (.desktop)."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def install_linux_app(home_dir: Path | None = None) -> dict[str, Path]:
     launcher_script = (
         "#!/usr/bin/env bash\n"
         f'export PYTHONPATH="{project_root}:${{PYTHONPATH:-}}"\n'
-        f'exec "{python_exec}" -m vaultguard "$@"\n'
+        f'exec "{python_exec}" -m aegis "$@"\n'
     )
     launcher_path.write_text(launcher_script, encoding="utf-8")
     os.chmod(
@@ -84,7 +84,7 @@ def uninstall_linux_app(home_dir: Path | None = None) -> list[Path]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Install or uninstall the VaultGuard Linux command and desktop menu entry."
+        description="Install or uninstall the AEGIS Linux command and desktop menu entry."
     )
     parser.add_argument("--uninstall", action="store_true", help="Remove installed launcher files")
     parser.add_argument("--home", type=Path, default=None, help="Override target home directory")

@@ -31,7 +31,7 @@ function showError(msg) {
 
 function nativeCall(payload) {
   return new Promise((resolve) => {
-    api.runtime.sendMessage({ target: "vaultguard-native", payload }, (resp) => {
+    api.runtime.sendMessage({ target: "aegis-native", payload }, (resp) => {
       if (api.runtime.lastError) {
         resolve({ ok: false, error: api.runtime.lastError.message });
       } else {
@@ -75,7 +75,7 @@ async function refreshEntries() {
   showError("");
   const resp = await nativeCall({ action: "list_for_domain", url: currentUrl });
   if (!resp.ok) {
-    showError(resp.error || "Unable to connect to local VaultGuard.");
+    showError(resp.error || "Unable to connect to local AEGIS.");
     entriesList.innerHTML = "";
     return;
   }
@@ -160,7 +160,7 @@ async function handleUseCredential(item, mode, maskEl) {
   } else if (mode === "autofill" && activeTab && activeTab.id) {
     api.tabs.sendMessage(
       activeTab.id,
-      { type: "VAULTGUARD_AUTOFILL", username: cred.username, password: cred.password },
+      { type: "AEGIS_AUTOFILL", username: cred.username, password: cred.password },
       (res) => {
         if (api.runtime.lastError || !res || !res.ok) {
           showError("Could not find a visible login form on this page. Use Copy instead.");

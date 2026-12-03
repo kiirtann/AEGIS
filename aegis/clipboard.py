@@ -44,7 +44,7 @@ def _read_clipboard(tool: str) -> str:
 
 
 def clear_copied_secret_now() -> None:
-    """Immediately clear the clipboard if it still contains the last secret VaultGuard copied."""
+    """Immediately clear the clipboard if it still contains the last secret AEGIS copied."""
     global _last_copied_secret, _last_copied_tool, _active_timer
     with _clip_lock:
         if _active_timer is not None:

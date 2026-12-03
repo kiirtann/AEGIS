@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vaultguard"
+name = "aegis"
 version = "1.0.0"
-description = "Local Linux password manager with per-service isolated vaults and browser Native Messaging extension"
+description = "AEGIS — Guardian of your Digital Identity. Local Linux password manager with isolated vaults and browser Native Messaging."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -14,5 +14,5 @@ dependencies = [
 ]
 
 [project.scripts]
-aegis = "vaultguard.cli:main"
-aegis-native-host = "vaultguard.native_host:run_native_host"
+aegis = "aegis.cli:main"
+aegis-native-host = "aegis.native_host:run_native_host"

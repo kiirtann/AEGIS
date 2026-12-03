@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install VaultGuard Native Messaging manifests for Chrome, Chromium, Brave, and Firefox on Linux."""
+"""Install AEGIS Native Messaging manifests for Chrome, Chromium, Brave, and Firefox on Linux."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ import stat
 import sys
 from pathlib import Path
 
-HOST_NAME = "com.vaultguard.native"
-FIREFOX_EXTENSION_ID = "vaultguard@local.linux"
+HOST_NAME = "com.aegis.native"
+FIREFOX_EXTENSION_ID = "aegis@local.linux"
 
 
 def build_wrapper_script(project_root: Path, wrapper_path: Path) -> None:
@@ -20,7 +20,7 @@ def build_wrapper_script(project_root: Path, wrapper_path: Path) -> None:
     script = (
         "#!/usr/bin/env bash\n"
         f'export PYTHONPATH="{project_root}:${{PYTHONPATH:-}}"\n'
-        f'exec "{python_exec}" -m vaultguard.native_host\n'
+        f'exec "{python_exec}" -m aegis.native_host\n'
     )
     wrapper_path.write_text(script, encoding="utf-8")
     os.chmod(wrapper_path, stat.S_IRWXU | stat.S_IRGRP | stat.S_IXGRP | stat.S_IROTH | stat.S_IXOTH)
@@ -28,7 +28,7 @@ def build_wrapper_script(project_root: Path, wrapper_path: Path) -> None:
 
 def install_manifests(chrome_extension_id: str | None) -> None:
     project_root = Path(__file__).resolve().parent.parent
-    wrapper_path = Path.home() / ".local" / "share" / "vaultguard" / "vaultguard-native-host.sh"
+    wrapper_path = Path.home() / ".local" / "share" / "aegis" / "aegis-native-host.sh"
     build_wrapper_script(project_root, wrapper_path)
     print(f"Created native host launcher: {wrapper_path}")
 
@@ -36,7 +36,7 @@ def install_manifests(chrome_extension_id: str | None) -> None:
     firefox_dirs = [Path.home() / ".mozilla" / "native-messaging-hosts"]
     firefox_manifest = {
         "name": HOST_NAME,
-        "description": "VaultGuard Local Linux Password Manager Native Host",
+        "description": "AEGIS Local Linux Password Manager Native Host",
         "path": str(wrapper_path),
         "type": "stdio",
         "allowed_extensions": [FIREFOX_EXTENSION_ID],
@@ -56,7 +56,7 @@ def install_manifests(chrome_extension_id: str | None) -> None:
         ]
         chromium_manifest = {
             "name": HOST_NAME,
-            "description": "VaultGuard Local Linux Password Manager Native Host",
+            "description": "AEGIS Local Linux Password Manager Native Host",
             "path": str(wrapper_path),
             "type": "stdio",
             "allowed_origins": [f"chrome-extension://{chrome_extension_id}/"],
@@ -75,7 +75,7 @@ def install_manifests(chrome_extension_id: str | None) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Install VaultGuard browser native messaging manifests.")
+    parser = argparse.ArgumentParser(description="Install AEGIS browser native messaging manifests.")
     parser.add_argument(
         "--chrome-extension-id",
         default=None,

@@ -1,4 +1,4 @@
-"""Command-line interface for VaultGuard."""
+"""Command-line interface for AEGIS."""
 
 from __future__ import annotations
 
@@ -30,11 +30,11 @@ def _prompt_master(prompt: str = "Master password: ", confirm: bool = False) -> 
 
 def cmd_init(storage: VaultStorage, _args: argparse.Namespace) -> int:
     if storage.is_initialized():
-        print(f"VaultGuard is already initialized at {storage.data_dir}")
+        print(f"AEGIS is already initialized at {storage.data_dir}")
         return 0
     master = _prompt_master(confirm=True)
     storage.initialize(master)
-    print(f"Initialized VaultGuard at {storage.data_dir}")
+    print(f"Initialized AEGIS at {storage.data_dir}")
     return 0
 
 
@@ -226,9 +226,9 @@ def cmd_restore(storage: VaultStorage, args: argparse.Namespace) -> int:
     backup_pw = _prompt_master("Backup master password: ")
     current_pw: Optional[str] = None
     if storage.is_initialized():
-        use_same = input("Is your current VaultGuard master password the same as the backup? [Y/n]: ").strip().lower()
+        use_same = input("Is your current AEGIS master password the same as the backup? [Y/n]: ").strip().lower()
         if use_same in ("n", "no"):
-            current_pw = _prompt_master("Current VaultGuard master password: ")
+            current_pw = _prompt_master("Current AEGIS master password: ")
     svcs, entries = storage.import_encrypted_backup(Path(args.backup), backup_pw, current_pw)
     print(f"Restored {entries} credential(s) across {svcs} isolated service vault(s).")
     return 0
@@ -259,18 +259,18 @@ def cmd_config(storage: VaultStorage, args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="vaultguard",
-        description="VaultGuard - Local Linux Password Manager with Per-Service Vaults",
+        prog="aegis",
+        description="AEGIS — Guardian of your Digital Identity",
     )
     parser.add_argument(
         "--data-dir",
         type=Path,
         default=None,
-        help="Custom VaultGuard data directory (default: ~/.local/share/vaultguard)",
+        help="Custom AEGIS data directory (default: ~/.local/share/aegis)",
     )
     sub = parser.add_subparsers(dest="command")
 
-    sub.add_parser("init", help="Initialize VaultGuard with a master password")
+    sub.add_parser("init", help="Initialize AEGIS with a master password")
 
     p_gen = sub.add_parser("generate", help="Generate a strong random password")
     p_gen.add_argument("-l", "--length", type=int, default=None)
@@ -320,18 +320,18 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("change-master", help="Change master password and re-encrypt all isolated vaults")
 
-    p_bak = sub.add_parser("backup", help="Export all isolated vaults to an encrypted .vgbackup file")
-    p_bak.add_argument("output", help="Output backup file path (e.g., vaultguard.vgbackup)")
+    p_bak = sub.add_parser("backup", help="Export all isolated vaults to an encrypted .aegisbackup file")
+    p_bak.add_argument("output", help="Output backup file path (e.g., aegis.aegisbackup)")
 
-    p_res = sub.add_parser("restore", help="Restore isolated vaults from an encrypted .vgbackup file")
-    p_res.add_argument("backup", help="Path to encrypted .vgbackup file")
+    p_res = sub.add_parser("restore", help="Restore isolated vaults from an encrypted .aegisbackup file")
+    p_res.add_argument("backup", help="Path to encrypted .aegisbackup file")
 
-    p_cfg = sub.add_parser("config", help="View or update VaultGuard security settings")
+    p_cfg = sub.add_parser("config", help="View or update AEGIS security settings")
     p_cfg.add_argument("--timeout", type=int, default=None, help="Auto-lock timeout in seconds (10-3600)")
     p_cfg.add_argument("--clipboard-clear", type=int, default=None, help="Clipboard auto-clear seconds (5-300)")
     p_cfg.add_argument("--password-length", type=int, default=None, help="Default generated password length (12-64)")
 
-    sub.add_parser("gui", help="Launch the VaultGuard Linux Desktop GUI")
+    sub.add_parser("gui", help="Launch the AEGIS Linux Desktop GUI")
     p_nh = sub.add_parser("native-host", help="Run the browser Native Messaging host (internal)")
     p_nh.add_argument("browser_args", nargs="*", help=argparse.SUPPRESS)
 

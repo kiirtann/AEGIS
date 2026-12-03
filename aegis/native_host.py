@@ -1,4 +1,4 @@
-"""Browser Native Messaging host for VaultGuard (Chrome/Brave & Firefox)."""
+"""Browser Native Messaging host for AEGIS (Chrome/Brave & Firefox)."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .crypto import PasswordPolicy, estimate_entropy_bits, generate_strong_passw
 from .session import RateLimitError, SessionLockedError, VaultSession
 from .storage import AuthenticationError, VaultError, VaultStorage, normalize_domain
 
-NATIVE_HOST_NAME = "com.vaultguard.native"
+NATIVE_HOST_NAME = "com.aegis.native"
 MAX_MESSAGE_BYTES = 1024 * 1024  # 1 MiB safety limit
 
 

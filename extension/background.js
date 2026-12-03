@@ -1,6 +1,6 @@
 // AEGIS Cross-browser background script (Chrome / Brave / Chromium / Firefox)
 const api = typeof browser !== "undefined" ? browser : chrome;
-const NATIVE_HOST_NAME = "com.vaultguard.native";
+const NATIVE_HOST_NAME = "com.aegis.native";
 const CAPTURE_TTL_MS = 60 * 1000;
 
 let nativePort = null;
@@ -117,7 +117,7 @@ api.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message) return false;
 
   // Direct popup -> native host bridge
-  if (message.target === "vaultguard-native") {
+  if (message.target === "aegis-native") {
     sendToNativeHost(message.payload).then((resp) => {
       if (
         resp &&

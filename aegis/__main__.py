@@ -1,4 +1,4 @@
-"""Module entry point for `python3 -m vaultguard`."""
+"""Module entry point for `python3 -m aegis`."""
 
 import sys
 from .cli import main

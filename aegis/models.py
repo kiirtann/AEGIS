@@ -1,4 +1,4 @@
-"""Data models for VaultGuard services and credentials."""
+"""Data models for AEGIS services and credentials."""
 
 from __future__ import annotations
 

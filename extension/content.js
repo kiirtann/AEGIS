@@ -106,7 +106,7 @@ function isRegistrationPasswordField(pwInput) {
 
 // --- Autofill handler ---
 api.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  if (!message || message.type !== "VAULTGUARD_AUTOFILL") {
+  if (!message || message.type !== "AEGIS_AUTOFILL") {
     return false;
   }
   const { usernameInput, passwordInput } = findLoginInputs();
@@ -361,7 +361,7 @@ function showSuggestPopover(primaryPwInput, initialPassword, entropyBits) {
 
   regenBtn.addEventListener("click", () => {
     api.runtime.sendMessage(
-      { target: "vaultguard-native", payload: { action: "generate_password" } },
+      { target: "aegis-native", payload: { action: "generate_password" } },
       (resp) => {
         if (resp && resp.ok && resp.data) {
           currentPassword = resp.data.password;

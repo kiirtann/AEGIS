@@ -45,7 +45,7 @@ def default_data_dir() -> Path:
     """Return the XDG-compliant data directory on Linux."""
     xdg = os.environ.get("XDG_DATA_HOME")
     base = Path(xdg) if xdg else Path.home() / ".local" / "share"
-    return base / "vaultguard"
+    return base / "aegis"
 
 
 def normalize_domain(raw: str) -> str:
@@ -102,9 +102,9 @@ class VaultStorage:
         return self.master_file.is_file()
 
     def initialize(self, master_password: str) -> None:
-        """Initialize VaultGuard with a new master password."""
+        """Initialize AEGIS with a new master password."""
         if self.is_initialized():
-            raise VaultError("VaultGuard is already initialized.")
+            raise VaultError("AEGIS is already initialized.")
         if len(master_password) < 8:
             raise VaultError("Master password must be at least 8 characters long.")
         self.data_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -118,7 +118,7 @@ class VaultStorage:
 
     def verify_master(self, master_password: str) -> bool:
         if not self.is_initialized():
-            raise VaultNotInitializedError("VaultGuard is not initialized.")
+            raise VaultNotInitializedError("AEGIS is not initialized.")
         record = json.loads(self.master_file.read_text(encoding="utf-8"))
         ok = verify_master_password(master_password, record)
         # Auto-upgrade older vaults to include an X25519 keypair for passwordless saving
@@ -145,7 +145,7 @@ class VaultStorage:
 
     def _load_index(self) -> dict[str, ServiceMetadata]:
         if not self.is_initialized():
-            raise VaultNotInitializedError("VaultGuard is not initialized.")
+            raise VaultNotInitializedError("AEGIS is not initialized.")
         if not self.index_file.is_file():
             return {}
         raw = json.loads(self.index_file.read_text(encoding="utf-8"))
@@ -290,7 +290,7 @@ class VaultStorage:
             meta.updated_at = utc_now_iso()
         else:
             service_id = make_service_id(service_name, category)
-            vault_file = f"{service_id}.vgvault"
+            vault_file = f"{service_id}.aegisvault"
             meta = ServiceMetadata(
                 service_id=service_id,
                 name=service_name,
@@ -381,7 +381,7 @@ class VaultStorage:
             meta.updated_at = utc_now_iso()
         else:
             service_id = make_service_id(service_name, category)
-            vault_file = f"{service_id}.vgvault"
+            vault_file = f"{service_id}.aegisvault"
             meta = ServiceMetadata(
                 service_id=service_id,
                 name=service_name,
@@ -557,7 +557,7 @@ class VaultStorage:
                 ).encode("utf-8")
                 blob = encrypt_service_blob(payload, new_master_password, meta.service_id)
                 final_path = self._service_vault_path(meta)
-                staged_path = final_path.with_suffix(".vgvault.rekey")
+                staged_path = final_path.with_suffix(".aegisvault.rekey")
                 _secure_write_json(staged_path, blob)
                 staged_files.append((staged_path, final_path))
 
@@ -581,7 +581,7 @@ class VaultStorage:
         return len(decrypted_all)
 
     def export_encrypted_backup(self, master_password: str, output_path: Path) -> int:
-        """Export all isolated service vaults into a single encrypted .vgbackup archive."""
+        """Export all isolated service vaults into a single encrypted .aegisbackup archive."""
         self._require_master(master_password)
         services = self._load_index()
         bundle_services: list[dict] = []
@@ -598,14 +598,14 @@ class VaultStorage:
 
         plaintext = json.dumps(
             {
-                "format": "vaultguard-backup",
+                "format": "aegis-backup",
                 "version": 1,
                 "exported_at": utc_now_iso(),
                 "services": bundle_services,
             },
             separators=(",", ":"),
         ).encode("utf-8")
-        blob = encrypt_service_blob(plaintext, master_password, "__vaultguard_backup__")
+        blob = encrypt_service_blob(plaintext, master_password, "__aegis_backup__")
         _secure_write_json(Path(output_path), blob)
         return total_entries
 
@@ -615,22 +615,22 @@ class VaultStorage:
         backup_master_password: str,
         current_master_password: Optional[str] = None,
     ) -> tuple[int, int]:
-        """Decrypt and restore isolated service vaults from an encrypted .vgbackup archive."""
+        """Decrypt and restore isolated service vaults from an encrypted .aegisbackup archive."""
         path = Path(backup_path)
         if not path.is_file():
             raise VaultError(f"Backup file not found: {path}")
 
         try:
             blob = json.loads(path.read_text(encoding="utf-8"))
-            raw = decrypt_service_blob(blob, backup_master_password, "__vaultguard_backup__")
+            raw = decrypt_service_blob(blob, backup_master_password, "__aegis_backup__")
             data = json.loads(raw.decode("utf-8"))
         except CryptoError as exc:
             raise AuthenticationError("Could not decrypt backup: wrong password or corrupted file.") from exc
         except Exception as exc:
             raise VaultError(f"Invalid backup file format: {exc}") from exc
 
-        if data.get("format") != "vaultguard-backup":
-            raise VaultError("File is not a valid VaultGuard encrypted backup.")
+        if data.get("format") != "aegis-backup":
+            raise VaultError("File is not a valid AEGIS encrypted backup.")
 
         if not self.is_initialized():
             target_master = current_master_password or backup_master_password

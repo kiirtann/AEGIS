@@ -62,7 +62,7 @@ def create_master_verifier(master_password: str) -> dict:
     salt = os.urandom(SALT_LEN)
     derived = derive_key(master_password, salt)
     # Store a second-round hash of the derived key as the verifier
-    verifier = hashlib.sha256(b"vaultguard-master-verify:" + derived).digest()
+    verifier = hashlib.sha256(b"aegis-master-verify:" + derived).digest()
     keypair = create_sealed_keypair(master_password)
     return {
         "kdf": "scrypt",
@@ -113,7 +113,7 @@ def seal_service_entry(plaintext: bytes, public_key_b64: str, service_id: str) -
             format=serialization.PublicFormat.Raw,
         )
         shared_secret = ephemeral_priv.exchange(recipient_pub)
-        aad = f"vaultguard:v1:sealed:{service_id}".encode("utf-8")
+        aad = f"aegis:v1:sealed:{service_id}".encode("utf-8")
         sym_key = HKDF(
             algorithm=hashes.SHA256(),
             length=KEY_LEN,
@@ -145,7 +145,7 @@ def unseal_service_entry(
         ephemeral_pub_bytes = base64.b64decode(sealed_blob["ephemeral_pub"])
         ephemeral_pub = X25519PublicKey.from_public_bytes(ephemeral_pub_bytes)
         shared_secret = private_key.exchange(ephemeral_pub)
-        aad = f"vaultguard:v1:sealed:{expected_service_id}".encode("utf-8")
+        aad = f"aegis:v1:sealed:{expected_service_id}".encode("utf-8")
         sym_key = HKDF(
             algorithm=hashes.SHA256(),
             length=KEY_LEN,
@@ -173,7 +173,7 @@ def verify_master_password(master_password: str, record: dict) -> bool:
             r=int(record.get("r", SCRYPT_R)),
             p=int(record.get("p", SCRYPT_P)),
         )
-        candidate = hashlib.sha256(b"vaultguard-master-verify:" + derived).digest()
+        candidate = hashlib.sha256(b"aegis-master-verify:" + derived).digest()
         return hmac.compare_digest(candidate, expected)
     except Exception:
         return False
@@ -188,7 +188,7 @@ def encrypt_service_blob(
     salt = os.urandom(SALT_LEN)
     nonce = os.urandom(NONCE_LEN)
     key = derive_key(master_password, salt)
-    aad = f"vaultguard:v1:service:{service_id}".encode("utf-8")
+    aad = f"aegis:v1:service:{service_id}".encode("utf-8")
     ciphertext = AESGCM(key).encrypt(nonce, plaintext, aad)
     return {
         "version": 1,
@@ -223,7 +223,7 @@ def decrypt_service_blob(
             r=int(blob.get("r", SCRYPT_R)),
             p=int(blob.get("p", SCRYPT_P)),
         )
-        aad = f"vaultguard:v1:service:{expected_service_id}".encode("utf-8")
+        aad = f"aegis:v1:service:{expected_service_id}".encode("utf-8")
         return AESGCM(key).decrypt(nonce, ciphertext, aad)
     except InvalidTag as exc:
         raise CryptoError("Decryption failed: invalid master password or tampered vault.") from exc

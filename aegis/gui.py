@@ -1368,7 +1368,7 @@ class CredentialDialog(QDialog):
 
 
 class AegisWindow(QMainWindow):
-    """AEGIS — 1Password-inspired 3-pane personal Linux password manager."""
+    """AEGIS — 3-pane personal Linux password manager."""
 
     def __init__(self, session: VaultSession) -> None:
         super().__init__()
@@ -2095,8 +2095,8 @@ class AegisWindow(QMainWindow):
         path, _ = QFileDialog.getSaveFileName(
             self,
             "Export Encrypted Backup",
-            str(Path.home() / "aegis-backup.vgbackup"),
-            "AEGIS Backup (*.vgbackup);;All Files (*)",
+            str(Path.home() / "aegis-backup.aegisbackup"),
+            "AEGIS Backup (*.aegisbackup);;All Files (*)",
         )
         if not path:
             return
@@ -2115,7 +2115,7 @@ class AegisWindow(QMainWindow):
             self,
             "Restore Encrypted Backup",
             str(Path.home()),
-            "AEGIS Backup (*.vgbackup);;All Files (*)",
+            "AEGIS Backup (*.aegisbackup);;All Files (*)",
         )
         if not path:
             return

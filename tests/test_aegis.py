@@ -1,4 +1,4 @@
-"""End-to-end test suite for VaultGuard."""
+"""End-to-end test suite for AEGIS."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ import time
 import unittest
 from pathlib import Path
 
-from vaultguard.config import VaultConfig
-from vaultguard.crypto import (
+from aegis.config import VaultConfig
+from aegis.crypto import (
     CryptoError,
     PasswordPolicy,
     decrypt_service_blob,
@@ -21,9 +21,9 @@ from vaultguard.crypto import (
     generate_strong_password,
     random_asterisk_mask,
 )
-from vaultguard.native_host import NativeHostHandler, read_native_message, write_native_message
-from vaultguard.session import RateLimitError, SessionLockedError, VaultSession
-from vaultguard.storage import AuthenticationError, VaultStorage, normalize_domain
+from aegis.native_host import NativeHostHandler, read_native_message, write_native_message
+from aegis.session import RateLimitError, SessionLockedError, VaultSession
+from aegis.storage import AuthenticationError, VaultStorage, normalize_domain
 from scripts.install_linux_app import install_linux_app, uninstall_linux_app
 
 
@@ -304,7 +304,7 @@ class TestSessionAndNativeHost(unittest.TestCase):
             password="SlackPassword!77",
             category="app",
         )
-        backup_path = Path(self.tmp.name) / "test.vgbackup"
+        backup_path = Path(self.tmp.name) / "test.aegisbackup"
         count = self.storage.export_encrypted_backup(self.master, backup_path)
         self.assertEqual(count, 2)
         self.assertEqual(stat.S_IMODE(os.stat(backup_path).st_mode), 0o600)
@@ -349,7 +349,7 @@ class TestSessionAndNativeHost(unittest.TestCase):
         self.assertEqual(loaded.mask_min_asterisks, 10)
         self.assertEqual(loaded.mask_max_asterisks, 24)
 
-        from vaultguard.gui import guess_domain_from_title
+        from aegis.gui import guess_domain_from_title
         self.assertEqual(guess_domain_from_title("Gmail"), "mail.google.com")
         self.assertEqual(guess_domain_from_title("GitHub"), "github.com")
         self.assertEqual(guess_domain_from_title("My Custom App"), "mycustomapp.com")
