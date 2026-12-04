@@ -8,6 +8,8 @@
 
 **AEGIS** is a local-first Linux password manager built around **per-service cryptographic vault isolation**. It combines a native PySide6 desktop GUI, a full-featured CLI, and a Manifest V3 browser extension (Brave, Chrome, Chromium, Firefox) connected over Browser Native Messaging — storing zero credentials in browser storage or the cloud.
 
+![AEGIS Desktop Interface](docs/aegis-desktop.png)
+
 ---
 
 ## Architecture
@@ -181,7 +183,8 @@ AEGIS/
 │   ├── install_linux_app.py    # Installs ~/.local/bin/aegis and XDG .desktop launcher
 │   └── install_native_host.py  # Registers Native Messaging manifests for Brave/Chrome/Chromium/Firefox
 ├── docs/
-│   └── ARCHITECTURE.md    # Cryptographic formats, IPC protocol, and threat model
+│   ├── ARCHITECTURE.md    # Cryptographic formats, IPC protocol, and threat model
+│   └── aegis-desktop.png  # Desktop application screenshot
 ├── tests/
 │   └── test_aegis.py      # End-to-end unit test suite
 ├── .github/workflows/ci.yml
